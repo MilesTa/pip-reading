@@ -1276,7 +1276,7 @@ function mvClick(t,d){const a=d.a;if(!a||a.slice(0,2)!=='mv')return false;st.mv=
 
 /* ---------- automatic sync for the website version: Firebase Realtime Database, no sign-in ----------
    The family code (24+ random letters) lives only on the family's devices; it is never in the page's files. */
-const SYNC_DB='__SYNC_DB__';
+const SYNC_DB='https://pip-reading-default-rtdb.firebaseio.com';
 const FAMK='pip-fam';
 let FCODE=null;try{FCODE=localStorage.getItem(FAMK)}catch(e){}
 (()=>{try{const m=String(location.hash||'').match(/fam=([A-Za-z0-9]{24,64})/);if(m){FCODE=m[1];try{localStorage.setItem(FAMK,FCODE)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}catch(e){}})();
