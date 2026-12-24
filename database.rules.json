@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "fam": {
+      "$code": {
+        ".read": "$code.length >= 24 && $code.length <= 64",
+        ".write": "$code.length >= 24 && $code.length <= 64",
+        ".validate": "newData.hasChildren(['at', 'kids'])",
+        "at": { ".validate": "newData.isNumber()" },
+        "kids": {
+          "$kid": { ".validate": "$kid === 'cwan' || $kid === 'angie'" }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
