@@ -779,7 +779,7 @@ function renderParent(){
       <li><b>心心字</b>（the、is、said 等）唔跟拼音規則，故事入面有波浪線，直接話佢知，叫佢記個樣。</li>
       <li><b>佢攰或者唔想玩就停。</b>未做完嘅課下次由頭再嚟，冇壓力。做完一課，佢可以自己玩「自己玩」同重讀「故事書」。</li>
     </ol></section>
-    <section class="panel"><p class="sub" style="margin:0 0 6px">版本：網站版 12月24日（如果唔係呢個日子，熄咗個頁再開過）</p><h2>${kidName()} 嘅進度</h2><p class="sub">Pip 冒險（自己玩）：過咗 ${Array.from({length:NL},(x,i)=>i).filter(advCleared).length} / ${NL} 關 · ⭐ ${advStars()} · 貼紙 ${adv().stk.length} 張 · 連續 ${+adv().days||0} 日</p><p class="sub">完成 ${list.length} / 30 課</p>
+    <section class="panel"><p class="sub" style="margin:0 0 6px">版本：網站版 12月24日（2）（如果唔係呢個日子，熄咗個頁再開過）</p><h2>${kidName()} 嘅進度</h2><p class="sub">Pip 冒險（自己玩）：過咗 ${Array.from({length:NL},(x,i)=>i).filter(advCleared).length} / ${NL} 關 · ⭐ ${advStars()} · 貼紙 ${adv().stk.length} 張 · 連續 ${+adv().days||0} 日</p><p class="sub">完成 ${list.length} / 30 課</p>
       ${list.length?`<div class="scroll"><table class="ptable"><tbody>${list.map(([i,d])=>`<tr><td>${ltitle(L[i])}</td><td>第 ${+i+1} 課</td><td>${d}</td></tr>`).join('')}</tbody></table></div>`:'<p class="sub">做完第一課就會喺度見到日期。</p>'}
       <div class="set"><span>${kidName()}：開晒全部 30 課<br><small class="sub">平時要逐課做完先開下一課</small></span><button class="btn" data-a="open">${P.open?'已開晒 ✓':'開晒'}</button></div>
       <div class="set"><span>讀字把聲<br><small class="sub">而家：${A.voice==='claude'?(tts?'Claude 把聲':'Claude 把聲（呢部機用唔到，會用手機把聲）'):'手機把聲'}</small></span><button class="btn" data-a="voice">轉做${A.voice==='claude'?'手機把聲':'Claude 把聲'}</button></div>
@@ -1316,7 +1316,7 @@ function syncBadge(){const b=$('syncline');if(b)b.textContent=syncLine()}
 function syncHTML(){const ok=syncReady();
   return `<section class="panel mvbox"><h2>🔄 自動同步</h2><p class="sub" id="syncline">${syncLine()}</p>
     ${!ok?'':!FCODE?`<p class="sub">喺第一部機撳一次，就會開一個屋企專用嘅同步。之後將下面條同步連結傳去太太部電話同平板，各開一次就得，唔使登入。</p><div class="row"><button class="btn go" data-a="syfirst">開始自動同步</button></div>
-      <p class="sub" style="margin-top:12px">已經喺另一部機開咗？用嗰部機嘅「同步連結」開呢個網站就得。</p>`
+      <p class="sub" style="margin-top:12px">已經喺另一部機開咗？將嗰部機嘅「同步連結」貼喺下面，撳加入。</p><textarea class="mvcode" id="syin" rows="2" aria-label="貼入同步連結" placeholder="貼入同步連結"></textarea><div class="row"><button class="btn ok" data-a="syjoin">🔗 加入同步</button></div>`
     :`<p class="sub">將呢條同步連結傳去其他機，喺嗰部機打開一次，佢就會自動跟住同步。條連結當密碼咁收好，唔好擺上網。</p>
       <textarea class="mvcode" id="syout" readonly rows="2" aria-label="同步連結">${famLink()}</textarea>
       <div class="row"><button class="btn ok" data-a="sycopy">📋 複製同步連結</button>${navigator.share?'<button class="btn" data-a="syshare">📤 傳送</button>':''}<button class="btn" data-a="synow">🔄 即刻同步</button></div>`}</section>`}
@@ -1326,6 +1326,7 @@ function syClick(t,d){const a=d.a;if(!a||a.slice(0,2)!=='sy')return false;
     try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false));return true}}catch(e){}done(false);return true}
   if(a==='syshare'){if(navigator.share)navigator.share({title:'Pip 跳石讀字 同步連結',url:famLink()}).catch(()=>{});return true}
   if(a==='synow'){syncNow();return true}
+  if(a==='syjoin'){const el=$('syin');const v=String(el&&el.value||'').trim();const m=v.match(/fam=([A-Za-z0-9]{24,64})/)||v.match(/^([A-Za-z0-9]{24,64})$/);const b=$('syncline');if(!m||!syncReady()){if(b)b.textContent='認唔到條同步連結，請喺另一部機撳「📋 複製同步連結」再貼過嚟。';return true}FCODE=m[1];try{localStorage.setItem(FAMK,FCODE)}catch(e){}SY.err='';render();syncStart();return true}
   return false}
 
 /* ---------- Claude account: voice + progress that follows the account ---------- */
